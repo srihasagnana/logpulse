@@ -17,14 +17,16 @@ const IncidentSchema=mongoose.Schema({
     },
     // explanation your Python RAG service writes later
     aiRootCause:{
-        type:String,
-        required:true
+        type:String
     },
     // What the human engineer types after fixing the bug so LogPulse remembers the fix next time.
     resolutionNotes:{
-        type:String,
-        required:true
+        type:String
     },
+    createdAt:{
+        type:Date,
+        default:Date.now
+    }
 })
 
 module.exports=mongoose.model('Incident',IncidentSchema)

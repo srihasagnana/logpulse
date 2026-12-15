@@ -6,10 +6,13 @@ const userDetailsSchema=mongoose.Schema({
         required:true
     },
     email:{
-        type:String
+        type:String,
+        required:true,
+        unique: true
     },
     password:{
-        type:String
+        type:String,
+        required:true
     },
     role:{
         type:String

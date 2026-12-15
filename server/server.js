@@ -6,18 +6,25 @@ const userDetails=require('./models/user_details_models')
 const Log=require('./models/Log_model')
 const Incident=require('./models/Incident_model')
 const LogApp=require('./apis/log_api')
+const UserApp=require('./apis/user_details_api')
 
 port=process.env.port || 3000
 
 app.use(express.json())
 app.use('/log_api',LogApp)
+app.use('/user_api',UserApp)
 
 app.listen(port,()=>{
     console.log(`server port: ${port}`)
 })
 
 mongoose.connect(process.env.mongo_url)
+.then(()=>{
     console.log('mongodb connected')
+})
+.catch((err)=>{
+    console.log('error in connecting mongodb',err.message)
+})
 
 app.use(userDetails)
 app.use(Log)
