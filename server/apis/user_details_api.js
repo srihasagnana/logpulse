@@ -4,7 +4,7 @@ const bcrypt=require('bcrypt')
 const {verifyToken,userRole}=require('../api_auth')
 const jwt=require('jsonwebtoken')
 
-UserApp.post('/add/user_details',async(req,res)=>{
+UserApp.post('/add/user_details',verifyToken,userRole,async(req,res)=>{
     try{
         const hashed_passwword=await bcrypt.hash(req.body.password,10)
         const user_detail=await UserSchema.create({...req.body,password:hashed_passwword})
