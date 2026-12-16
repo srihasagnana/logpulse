@@ -1,11 +1,17 @@
 const jwt=require('jsonwebtoken')
 
+const verifyApiKey=(req,res,next)=>{
+    const apikey=req.headers.apikey
+    if(!apikey || apikey!==process.env.secret_key) return res.status(401).send({message:'unauthorized access'})
+    next()
+}
+
 const verifyToken=(req,res,next)=>{
     const authorization=req.headers.authorization
     const token=authorization?.split(' ')[1]
     if(!token) return res.status(401).send({message:'unauthorized access'})
         try{
-            const decode=jwt.verify(token,process.env.secret_key)
+            const decode=jwt.verify(token,process.env.jwt_key)
             req.user=decode
             next()
         }catch(err){
@@ -19,4 +25,4 @@ const userRole=(req,res,next)=>{
     next()
 }
 
-module.exports={verifyToken,userRole}
+module.exports={verifyToken,userRole,verifyApiKey}

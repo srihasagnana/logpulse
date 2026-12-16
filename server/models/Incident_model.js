@@ -15,7 +15,7 @@ const IncidentSchema=mongoose.Schema({
         enum:['open', 'resolved'],
         required:true
     },
-    // explanation your Python RAG service writes later
+    // explanation of your Python RAG service writes later
     aiRootCause:{
         type:String
     },

@@ -13,7 +13,7 @@ const simulateTraffic=async (res,req)=>{
     try{
         const fake_data=await axios.post('http://localhost:4000/log_api/add/log_details', details,
             {headers:{
-                'x-api-key':process.env.secret_key
+                'apikey':process.env.secret_key
             }}
         );
         if(fake_data.status==201) console.log("fake data sent to logpulse")

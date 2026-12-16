@@ -1,9 +1,9 @@
 const LogSchema=require('../models/Log_model')
 const LogApp=require('express').Router()
-const {verifyToken}=require('../api_auth')
+const {verifyApiKey}=require('../api_auth')
 
 // post
-LogApp.post('/add/log_details',verifyToken,async(req,res)=>{
+LogApp.post('/add/log_details',verifyApiKey,async(req,res)=>{
     try{
         const log_detail=req.body
         await LogSchema.create(log_detail)
@@ -14,7 +14,7 @@ LogApp.post('/add/log_details',verifyToken,async(req,res)=>{
 })
 
 // get
-LogApp.get('/log_details',async(req,res)=>{
+LogApp.get('/log_details',verifyApiKey,async(req,res)=>{
     try{
         const log_details=await LogSchema.find({serviceName:req.query.serviceName})
         res.status(200).send({message:'log details:',log_details})
